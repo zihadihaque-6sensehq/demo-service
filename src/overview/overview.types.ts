@@ -21,3 +21,5 @@ export interface ExportCustomersResponse {
   exportJobId: string;
   accepted: boolean;
 }
+
+// Registration API: required field 'agreeRules: true' for user sign-up (see RegistrationController).
