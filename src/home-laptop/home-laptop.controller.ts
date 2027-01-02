@@ -13,6 +13,9 @@ import {
   SiteNavigationRoutesResponse,
 } from './home-laptop.types';
 
+// Info for UI: Required agreement to rules and regulations checkbox in sign-up page
+// This is performed via the backend API on POST /registration (see RegistrationController)
+
 @Controller('logical')
 export class HomeLaptopController {
   constructor(private readonly homeLaptopService: HomeLaptopService) {}

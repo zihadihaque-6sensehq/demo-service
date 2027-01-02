@@ -8,3 +8,4 @@ import { RegistrationModule } from './registration.module';
   imports: [OverviewModule, InvitedModule, HomeLaptopModule, RegistrationModule],
 })
 export class AppModule {}
+// User sign-up API is enforced with a required agreeRules checkbox. See RegistrationController.

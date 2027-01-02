@@ -4,6 +4,7 @@ interface RegistrationRequestBody {
   email?: string;
   password?: string;
   passwordConfirmation?: string;
+  agreeRules?: boolean;
 }
 
 // Email validation regex (quite permissive, but covers most common use cases)
@@ -13,6 +14,11 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export class RegistrationController {
   private readonly logger = new Logger(RegistrationController.name);
 
+  /**
+   * POST /registration
+   * Request body must include agreeRules: true, otherwise the API returns HTTP 400 with a validation error.
+   * This enforces legal compliance that users agree to the rules and regulations.
+   */
   @Post()
   async register(@Body() body: RegistrationRequestBody) {
     // 1. Email is required and must be valid
@@ -51,7 +57,18 @@ export class RegistrationController {
       );
     }
 
-    // No persistence - demo scenario
+    // 5. agreeRules must be present and strictly true
+    // This enforces BR-001/BR-002 (see specification)
+    if (body.agreeRules !== true) {
+      this.logger.warn(`Registration failed: agreeRules agreement is required. Payload: ${JSON.stringify(body)}`);
+      // Observability: log with user/session if available
+      throw new HttpException(
+        { error: 'Agreement to rules and regulations is required.' },
+        HttpStatus.BAD_REQUEST,
+      );
+    }
+
+    // No persistence - demo scenario only
     this.logger.log('Registration accepted (demo, not persisted) for email=' + body.email);
     return { message: 'registration successful' };
   }

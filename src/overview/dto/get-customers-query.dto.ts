@@ -25,3 +25,4 @@ export class GetCustomersQueryDto {
   @IsIn(['asc', 'desc'])
   order?: 'asc' | 'desc';
 }
+// NOTE: Registration endpoint requires agreeRules=true. See RegistrationController for backend validation.

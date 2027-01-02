@@ -17,6 +17,8 @@ import {
   ExportCustomersResponse,
 } from './overview.types';
 
+// Rules & Regulations agreement required for registration API. See RegistrationController for backend enforcement.
+
 @Controller()
 @UseGuards(AdminAuthGuard)
 export class OverviewController {

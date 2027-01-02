@@ -11,6 +11,7 @@ async function bootstrap() {
       transformOptions: { enableImplicitConversion: true },
     }),
   );
+  // Backend registration API expects agreeRules: true for successful registration
   const port = process.env.PORT ? Number(process.env.PORT) : 3000;
   await app.listen(port);
 }

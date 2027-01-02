@@ -5,3 +5,4 @@ import { RegistrationController } from './registration.controller';
   controllers: [RegistrationController],
 })
 export class RegistrationModule {}
+// Registration POST requires field agreeRules: true for new account creation (legal compliance).
